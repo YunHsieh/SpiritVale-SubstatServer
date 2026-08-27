@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiritVale 詞條評分</title>
+<style>
+:root{
+  --bg:#14161c; --panel:#1c1f27; --panel2:#232732; --line:#333846;
+  --text:#e6e8ee; --dim:#9aa1b1; --accent:#6ea8fe;
+  --s5:#ff7bd5; --s4:#ffcc44; --s3:#ff9a3c; --s2:#b98cff; --s1:#6ea8fe; --s0:#5a6072;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+label{display:block;font-size:12px;color:var(--dim);margin:0 0 4px}
+select,input,button,textarea{font:inherit;color:var(--text);background:var(--panel2);
+  border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+select:focus,input:focus{outline:none;border-color:var(--accent)}
+.row{display:grid;gap:10px;margin-bottom:12px}
+.row.c2{grid-template-columns:1fr 1fr}
+.row.c3{grid-template-columns:1fr 1fr 1fr}
+button{cursor:pointer;background:var(--accent);color:#0d1117;border:none;font-weight:600}
+button:hover{filter:brightness(1.1)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:500}
+button.mini{padding:4px 8px;font-size:12px;width:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--dim);font-weight:600;font-size:11px;letter-spacing:.05em}
+td input,td select{padding:5px 7px;font-size:13px}
+.stars{letter-spacing:1px;white-space:nowrap}
+.s5{color:var(--s5)}.s4{color:var(--s4)}.s3{color:var(--s3)}.s2{color:var(--s2)}.s1{color:var(--s1)}.s0{color:var(--s0)}
+.headline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.headline .big{font-size:30px;line-height:1}
+.headline .tier{font-size:15px;font-weight:600}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+@media(max-width:520px){.axes{grid-template-columns:1fr}}
+.axis{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.axis .n{font-size:11px;color:var(--dim);letter-spacing:.05em}
+.axis .v{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.axis .sc{font-size:11px;color:var(--dim);margin-left:auto}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.note{font-size:12px;color:var(--warn);margin:3px 0 0;padding-left:2px}
+.notes{margin:12px 0 0;padding:10px 12px;background:#2a2116;border:1px solid #4a3a1e;
+  border-radius:8px;font-size:12.5px;color:#f0d9a8}
+.notes div+div{margin-top:5px}
+.empty{color:var(--dim);text-align:center;padding:44px 12px;font-size:14px}
+.qb{position:relative;height:16px;background:var(--panel2);border-radius:3px;min-width:72px}
+.qb i{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.45;border-radius:3px}
+.qb b{position:relative;font-size:10.5px;color:var(--text);line-height:16px;padding-left:5px;font-weight:400}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{width:auto;padding:5px 12px;font-size:13px;background:var(--panel2);
+  color:var(--dim);border:1px solid var(--line);font-weight:500}
+.tabs button.on{background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:600}
+.hint{font-size:12px;color:var(--dim);margin-top:8px}
+.dead{opacity:.4}
+.foot{margin-top:22px;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.8}
+.clsrow{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px;font-size:13px}
+.clsrow:nth-child(odd){background:var(--panel2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SpiritVale 詞條評分</h1>
+  <div class="sub">詞條品質 · 屬性價值 · 稀有度 · 熱門程度 —— 四個軸分開看，各自 0~5 星</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>裝備資料</h2>
+      <div class="row c2">
+        <div><label>職業</label><select id="cls"></select></div>
+        <div><label>類別</label><select id="kind">
+          <option value="equipment">裝備</option>
+          <option value="artifacts">神器</option>
+          <option value="cards">卡片</option>
+          <option value="gems">寶石</option>
+        </select></div>
+      </div>
+      <div class="row c3">
+        <div><label>武器種類</label><select id="etype"></select></div>
+        <div><label>防具部位</label><select id="slot">
+          <option value="">（不指定）</option>
+          <option>頭飾</option><option>臉部</option><option>輔助</option>
+          <option>胸甲</option><option>腿部裝備</option><option>鞋子</option>
+          <option>飾品</option><option>盾牌</option>
+        </select></div>
+        <div><label>精煉</label><select id="refine"></select></div>
+      </div>
+      <div class="row">
+        <div><label>物品名稱（選填，用來對掉落率與價格）</label>
+          <input id="iname" list="items" placeholder="例：Abyss Shard" autocomplete="off">
+          <datalist id="items"></datalist></div>
+      </div>
+
+      <h2 style="margin-top:18px">詞條</h2>
+      <table>
+        <thead><tr><th style="width:44%">詞條</th><th style="width:22%">顯示值</th>
+          <th style="width:22%">上限</th><th></th></tr></thead>
+        <tbody id="subs"></tbody>
+      </table>
+      <div class="row c2" style="margin-top:10px">
+        <button class="ghost" id="add">＋ 加一條</button>
+        <button id="go">評分</button>
+      </div>
+      <div class="hint">
+        「上限」是按住 <b>ALT</b> 看到的區間<b>右邊</b>那個數字。<br>
+        下限不用填 —— 遊戲公式規定下限固定是上限的 2/3，程式自己算。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="on" data-tab="r">評分結果</button>
+        <button data-tab="c">誰該用</button>
+        <button data-tab="p">記價格</button>
+      </div>
+      <div id="tab-r"><div class="empty">左邊填完按「評分」</div></div>
+      <div id="tab-c" hidden><div class="empty">按「評分」後這裡會列出 15 個職業的排序</div></div>
+      <div id="tab-p" hidden>
+        <div class="hint" style="margin:0 0 12px">
+          遊戲的擺攤資料在 8/4 交易系統改版後就斷線了，抓不到即時價。<br>
+          你在交易所看到什麼就記什麼，記幾筆之後「熱門程度」就會開始有分數。
+        </div>
+        <div class="row c2">
+          <div><label>物品名稱</label><input id="p_name" placeholder="Abyss Shard"></div>
+          <div><label>類別</label><select id="p_kind">
+            <option value="equipment">裝備</option><option value="artifacts">神器</option>
+            <option value="cards">卡片</option><option value="gems">寶石</option>
+            <option value="consumables">消耗品</option><option value="materials">材料</option>
+          </select></div>
+        </div>
+        <div class="row c3">
+          <div><label>價格</label><input id="p_price" type="number" placeholder="4200000"></div>
+          <div><label>精煉</label><input id="p_refine" type="number" value="0" min="0" max="10"></div>
+          <div><label>攤位（選填）</label><input id="p_shop"></div>
+        </div>
+        <button id="p_go">記下來</button>
+        <div id="p_out" class="hint"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    非官方第三方工具，與《SpiritVale》開發商無關。<br>
+    本程式只在你自己的電腦上運算：不修改遊戲檔案、不注入程序、不送遊戲封包、不碰存檔。<br>
+    使用風險請自行評估。
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const MARKS = ["","★","★★","★★★","★★★★","★★★★★"];
+const api = (p, o) => fetch(p, o).then(r => r.ok ? r.json() : r.json().then(e => Promise.reject(e)));
+
+// value ranges for the substats the potential pools can actually produce,
+// so players can pick a line and get its cap filled in automatically
+const CAPS = {
+  "Str":3,"Vit":3,"Agi":3,"Dex":3,"Int":3,"Luk":3,
+  "Atk %":5,"Matk %":5,"Damage Melee":5,"Damage Ranged":5,"Damage Magic":5,
+  "Crit":10,"Hit":20,"Atk Spd":10,"Atk":5,"Matk":5,
+  "Crit Damage":10,"Leech":5,"Chain":1,"Double Attack":20,"Range":1,
+  "Cast Spd":10,"Mp Cost":-10,"Cooldown Recovery":10,"Healing":10,"Cast Range":1,
+  "Hp %":5,"Mp %":5,"Def":10,"Mdef":10,"Hp":5,"Mp":5,"Block":10,"Flee":20,"Move Spd":10
+};
+
+function starClass(n){ return "s" + (n ?? 0); }
+function starHTML(n){ return `<span class="stars ${starClass(n)}">${MARKS[n ?? 0] || "—"}</span>`; }
+
+function addRow(stat, val, max){
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><input class="st" list="stats" placeholder="例：Crit" value="${stat||""}" autocomplete="off"></td>
+    <td><input class="vl" type="number" step="any" placeholder="10" value="${val??""}"></td>
+    <td><input class="mx" type="number" step="any" placeholder="10" value="${max??""}"></td>
+    <td><button class="ghost mini del">✕</button></td>`;
+  tr.querySelector(".del").onclick = () => tr.remove();
+  // picking a known line fills its cap from the pool table
+  tr.querySelector(".st").addEventListener("change", e => {
+    const cap = CAPS[e.target.value.trim()];
+    const mx = tr.querySelector(".mx");
+    if (cap !== undefined && !mx.value) mx.value = cap;
+  });
+  $("#subs").appendChild(tr);
+}
+
+function collect(){
+  return [...$("#subs").querySelectorAll("tr")].map(tr => {
+    const stat = tr.querySelector(".st").value.trim();
+    const value = tr.querySelector(".vl").value;
+    const max = tr.querySelector(".mx").value;
+    if (!stat || value === "") return null;
+    const o = { stat, value: Number(value) };
+    if (max !== "") o.max = Number(max);
+    return o;
+  }).filter(Boolean);
+}
+
+function payload(){
+  const kind = $("#kind").value;
+  return {
+    substats: collect(),
+    item_name: $("#iname").value.trim(),
+    kind,
+    equipment_type: $("#etype").value || null,
+    slot: $("#slot").value || null,
+    class_name: $("#cls").value || null,
+    refine: Number($("#refine").value),
+    mode: "blend"
+  };
+}
+
+function axisHTML(a){
+  const has = a.score !== null && a.score !== undefined;
+  const conf = {high:"", medium:" · 資料偏少", low:" · 參考用",
+                unknown:" · 無資料", not_applicable:" · 不適用"}[a.confidence] || "";
+  return `<div class="axis${has?"":" dead"}">
+    <div class="n">${a.label}${conf}</div>
+    <div class="v">${starHTML(a.stars)}<span class="sc">${has ? a.score.toFixed(2) : "—"}</span></div>
+    <div class="bar"><i style="width:${has ? Math.round(a.score*100) : 0}%"></i></div>
+  </div>`;
+}
+
+function subHTML(s){
+  const lo = s.quality_low, hi = s.quality_high;
+  let band = '<span style="color:var(--dim)">—</span>';
+  if (lo !== null && lo !== undefined){
+    band = `<div class="qb"><i style="left:${lo}%;width:${Math.max(hi-lo,2)}%"></i>
+            <b>${lo.toFixed(0)}~${hi.toFixed(0)}%</b></div>`;
+  }
+  return `<tr${s.relevant ? "" : ' class="dead"'}>
+    <td>${starHTML(s.stars)}</td>
+    <td>${s.label}${s.is_maxed ? ' <span style="color:var(--ok);font-size:11px">滿</span>' : ""}</td>
+    <td>${s.value ?? "—"}${s.max_value !== null ? ` <span style="color:var(--dim)">/ ${s.max_value}</span>` : ""}</td>
+    <td>${band}</td>
+    <td style="color:var(--dim)">${s.odds_label}</td>
+    <td style="color:var(--dim)">${s.weight.toFixed(2)}</td>
+  </tr>${s.note ? `<tr><td></td><td colspan="5" class="note">${s.note}</td></tr>` : ""}`;
+}
+
+function render(d){
+  const rd = d.rarity.detail || {};
+  const odds = [["潛力池",rd.pool],["類型",rd.type_odds],["數值",rd.value_odds],
+                ["精煉",rd.refine_odds],["綜合",rd.roll_odds],["理論最佳",rd.best_possible_odds]]
+    .filter(([,v]) => v).map(([k,v]) => `<span style="margin-right:14px">${k} <b>${v}</b></span>`).join("");
+
+  $("#tab-r").innerHTML = `
+    <div class="headline">
+      <span class="big ${starClass(d.stars)}">${MARKS[d.stars] || "—"}</span>
+      <span class="tier ${starClass(d.stars)}">${d.tier_label}</span>
+      <span style="color:var(--dim);font-size:13px">
+        滿素質 ${d.maxed_count}/${d.substat_count}
+        ${d.roll_avg !== null ? ` · Roll ${d.roll_avg.toFixed(0)}%` : ""}
+        ${d.class_name ? ` · ${d.class_name} 適配 ${(d.class_fit*100).toFixed(0)}%` : ""}
+      </span>
+    </div>
+    <div class="axes">${[d.roll,d.value,d.rarity,d.demand].map(axisHTML).join("")}</div>
+    <table>
+      <thead><tr><th>星</th><th>詞條</th><th>數值</th><th>品質區間</th><th>機率</th><th>權重</th></tr></thead>
+      <tbody>${d.substats.map(subHTML).join("")}</tbody>
+    </table>
+    ${odds ? `<div class="hint" style="margin-top:10px">${odds}</div>` : ""}
+    ${d.notes.length ? `<div class="notes">${d.notes.map(n => `<div>· ${n}</div>`).join("")}</div>` : ""}`;
+}
+
+function renderClasses(rows){
+  $("#tab-c").innerHTML = rows.map(r => `
+    <div class="clsrow">
+      <span>${starHTML(r.stars)} <b style="margin-left:6px">${r.class_name}</b></span>
+      <span style="color:var(--dim)">屬性 ${(r.value_score ?? 0).toFixed(2)} · 適配 ${(r.class_fit*100).toFixed(0)}%</span>
+    </div>`).join("");
+}
+
+$("#go").onclick = async () => {
+  const body = payload();
+  if (!body.substats.length){ alert("至少填一條詞條（詞條名稱 + 顯示值）"); return; }
+  const opt = { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body) };
+  try{
+    const [rating, classes] = await Promise.all([
+      api("/rate", opt), api("/rate/all-classes", opt)
+    ]);
+    render(rating); renderClasses(classes);
+  }catch(e){ alert("評分失敗：" + (e.detail ? JSON.stringify(e.detail) : e)); }
+};
+
+$("#add").onclick = () => addRow();
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["r","c","p"].forEach(t => $("#tab-" + t).hidden = (t !== b.dataset.tab));
+});
+
+$("#p_go").onclick = async () => {
+  const price = Number($("#p_price").value), name = $("#p_name").value.trim();
+  if (!name || !price){ $("#p_out").textContent = "物品名稱和價格都要填"; return; }
+  try{
+    const r = await api("/market/prices", { method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify([{ item_name:name, kind:$("#p_kind").value, price,
+        refine:Number($("#p_refine").value)||0, shop:$("#p_shop").value.trim()||null }]) });
+    $("#p_out").textContent = r.accepted ? `已記錄 ${r.accepted} 筆。${r.notes.join(" ")}` : "重複，略過。";
+    $("#p_price").value = "";
+  }catch(e){ $("#p_out").textContent = "失敗：" + JSON.stringify(e.detail || e); }
+};
+
+(async () => {
+  for (let i = 0; i <= 10; i++)
+    $("#refine").insertAdjacentHTML("beforeend", `<option value="${i}">+${i}</option>`);
+
+  const [classes, stats] = await Promise.all([api("/meta/classes"), api("/meta/stats")]);
+  $("#cls").innerHTML = '<option value="">（不分職業）</option>' +
+    classes.map(c => `<option>${c.name}</option>`).join("");
+
+  const dl = document.createElement("datalist"); dl.id = "stats";
+  dl.innerHTML = [...new Set([...Object.keys(CAPS), ...stats.map(s => s.label)])]
+    .map(l => `<option value="${l}">`).join("");
+  document.body.appendChild(dl);
+
+  $("#etype").innerHTML = '<option value="">（不指定）</option>' +
+    ["Sword","Axe","Scythe","Twinblade","Katar","Dagger","Spear","Mace","Bow",
+     "Pistol","Rifle","Shotgun","Launcher","Gatling","Staff","Book","Harp","Shield"]
+    .map(t => `<option>${t}</option>`).join("");
+
+  try{
+    const items = await api("/items?limit=500");
+    $("#items").innerHTML = items.map(i => `<option value="${i.name}">`).join("");
+  }catch{}
+
+  addRow("Str", "", 3); addRow("Crit", "", 10); addRow("Atk %", "", 5);
+})();
+</script>
+</body>
+</html>

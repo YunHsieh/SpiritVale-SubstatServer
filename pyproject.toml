@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spiritvale-substat-server"
+version = "0.1.0"
+description = "SpiritVale substat (詞條) star-rating server + market price collector"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.5"]
+build = ["pyinstaller>=6.6"]
+
+[project.scripts]
+svsub = "spiritvale.cli:app"
+svsub-gui = "spiritvale.launcher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spiritvale"]
+
+# NOTE: no force-include for src/spiritvale/web — `packages` already picks it up,
+# and declaring it twice makes hatchling refuse to build the wheel.
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+# Ruff counts full-width CJK as two columns, and this project's user-facing
+# strings are Chinese, so 100 real columns lands around 110 measured ones.
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "RUF", "FURB", "PYI"]
+# This project speaks Chinese in its user-facing strings, so full-width
+# punctuation (，、：（）「」) is intentional, not a homoglyph mistake.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Depends()/Query()/typer.Option() in argument defaults is the required idiom
+# for FastAPI and Typer, not a mutable-default bug.
+"src/spiritvale/api/app.py" = ["B008"]
+"src/spiritvale/cli.py" = ["B008"]
+# Test fixtures mirror real upstream payloads verbatim; wrapping them hurts more
+# than the long line does.
+"tests/*" = ["E501"]

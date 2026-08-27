@@ -1,0 +1,13 @@
+{
+  "item_name": "Abyss Shard",
+  "kind": "equipment",
+  "equipment_type": "Dagger",
+  "refine": 7,
+  "drop_chance_pct": 3.0,
+  "substats": [
+    {"stat": "Agi",  "value": 8,  "max": 8},
+    {"stat": "Crit", "value": 11, "max": 12},
+    {"stat": "Atk",  "value": 15, "max": 20},
+    {"stat": "Int",  "value": 6,  "max": 6}
+  ]
+}

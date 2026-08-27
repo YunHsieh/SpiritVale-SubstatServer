@@ -1,0 +1,98 @@
+[
+  {
+    "name_en": "Gravion Shard",
+    "name_zh": "重石碎片",
+    "vendor": "Material Merchant",
+    "price": 1000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines armor from +1 to +6.",
+    "note_zh": "可將護甲精煉至 +1 到 +6。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  },
+  {
+    "name_en": "Lunaris Shard",
+    "name_zh": "月華碎片",
+    "vendor": "Material Merchant",
+    "price": 1000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines artifacts from +1 to +6.",
+    "note_zh": "可將神器精煉至 +1 到 +6。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  },
+  {
+    "name_en": "Vulkanite Shard",
+    "name_zh": "火山岩碎片",
+    "vendor": "Material Merchant",
+    "price": 1000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines weapons from +1 to +6.",
+    "note_zh": "可將武器精煉至 +1 到 +6。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  },
+  {
+    "name_en": "Gravion Chunk",
+    "name_zh": "重石塊",
+    "vendor": "Material Merchant",
+    "price": 15000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines armor from +7 to +9, and safely refines armor from +1 to +6.",
+    "note_zh": "可將護甲精煉至 +7 到 +9，並安全精煉 +1 到 +6 的護甲。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  },
+  {
+    "name_en": "Lunaris Chunk",
+    "name_zh": "月華塊",
+    "vendor": "Material Merchant",
+    "price": 15000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines artifacts from +7 to +9, and safely refines artifacts from +1 to +6.",
+    "note_zh": "可將神器精煉至 +7 到 +9，並安全精煉 +1 到 +6 的神器。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  },
+  {
+    "name_en": "Vulkanite Chunk",
+    "name_zh": "火山岩塊",
+    "vendor": "Material Merchant",
+    "price": 15000,
+    "vendor_zh": "材料商人",
+    "currency": "gold",
+    "category": "material",
+    "towns": [
+      "Nevaris",
+      "Port Town"
+    ],
+    "note_en": "Refines weapons from +7 to +9, and safely refines weapons from +1 to +6.",
+    "note_zh": "可將武器精煉至 +7 到 +9，並安全精煉 +1 到 +6 的武器。",
+    "source": "zhtw.html window.SV_DB.data.material[].vd + window.SV_NPCSVC[town][].sl[]"
+  }
+]

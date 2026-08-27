@@ -1,0 +1,1606 @@
+meta:
+  source_page: SpiritVale zh-TW single-page reference (zhtw.html)
+  extracted_from:
+  - window.SV_DB.subpools
+  - window.SV_DB.data.equip[].sl / .pool
+  - window.SV_DB.mech.formulas[] (entries listed under source_quotes)
+  - 'inline JS: const WEAPON_EN, the 潛力副屬性候選 renderer'
+  generated_by: scripts/extract_pools.py
+  method: SV_DB.subpools gives a FLAT ordered list per pool. The group structure and within-group probabilities
+    exist only as prose in the mech entry 「附加屬性是怎麼抽出來的」. The script slices each flat list by the prose
+    group sizes and asserts every sliced name equals the prose name (with '%' appended when the value
+    range is a percentage). All 9 pools matched exactly, so the grouping below is read from the page,
+    not guessed.
+  substat_english_names: '`key` is the game''s internal stat id and is exactly what the site prints as
+    the English label under each stat row (statRow renders <b>zh</b><i>key</i>). SV_DB.statZh maps key
+    -> zh. There is no separate prose English name.'
+weapon_pools:
+  近戰:
+    zh: 近戰
+    en: Melee
+    size: 13
+    group_count: 4
+    substats:
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    - zh: 近戰傷害
+      key: DamageMelee
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 近戰傷害
+    - zh: 魔法傷害
+      key: DamageMagic
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法傷害
+    - zh: 暴擊
+      key: Crit
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 暴擊
+    - zh: 命中
+      key: Hit
+      value_range: +13~20
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 命中
+    - zh: 攻擊速度
+      key: AtkSpd
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊速度
+    - zh: 攻擊
+      key: Atk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊
+    - zh: 魔法攻擊
+      key: Matk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 魔法攻擊
+    - zh: 暴擊傷害
+      key: CritDamage
+      value_range: +7~10
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 暴擊傷害
+    - zh: 吸血
+      key: Leech
+      value_range: +3~5
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 吸血
+    - zh: 連鎖
+      key: Chain
+      value_range: '+1'
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 連鎖
+    - zh: 雙重攻擊
+      key: DoubleAttack
+      value_range: +13~20
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 雙重攻擊
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 近戰傷害
+      - 魔法傷害
+      keys:
+      - DamageMelee
+      - DamageMagic
+    - group: 3
+      each_probability_pct: 20.0
+      members:
+      - 暴擊
+      - 命中
+      - 攻擊速度
+      - 攻擊
+      - 魔法攻擊
+      keys:
+      - Crit
+      - Hit
+      - AtkSpd
+      - Atk
+      - Matk
+    - group: 4
+      each_probability_pct: 25.0
+      members:
+      - 暴擊傷害
+      - 吸血
+      - 連鎖
+      - 雙重攻擊
+      keys:
+      - CritDamage
+      - Leech
+      - Chain
+      - DoubleAttack
+  遠程:
+    zh: 遠程
+    en: Ranged
+    size: 13
+    group_count: 4
+    substats:
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    - zh: 遠程傷害
+      key: DamageRanged
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 遠程傷害
+    - zh: 魔法傷害
+      key: DamageMagic
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法傷害
+    - zh: 暴擊
+      key: Crit
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 暴擊
+    - zh: 命中
+      key: Hit
+      value_range: +13~20
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 命中
+    - zh: 攻擊速度
+      key: AtkSpd
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊速度
+    - zh: 攻擊
+      key: Atk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊
+    - zh: 魔法攻擊
+      key: Matk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 魔法攻擊
+    - zh: 暴擊傷害
+      key: CritDamage
+      value_range: +7~10
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 暴擊傷害
+    - zh: 吸血
+      key: Leech
+      value_range: +3~5
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 吸血
+    - zh: 攻擊距離
+      key: Range
+      value_range: '+1'
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 攻擊距離
+    - zh: 雙重攻擊
+      key: DoubleAttack
+      value_range: +13~20
+      group: 4
+      within_group_probability_pct: 25.0
+      displayed_as: 雙重攻擊
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 遠程傷害
+      - 魔法傷害
+      keys:
+      - DamageRanged
+      - DamageMagic
+    - group: 3
+      each_probability_pct: 20.0
+      members:
+      - 暴擊
+      - 命中
+      - 攻擊速度
+      - 攻擊
+      - 魔法攻擊
+      keys:
+      - Crit
+      - Hit
+      - AtkSpd
+      - Atk
+      - Matk
+    - group: 4
+      each_probability_pct: 25.0
+      members:
+      - 暴擊傷害
+      - 吸血
+      - 攻擊距離
+      - 雙重攻擊
+      keys:
+      - CritDamage
+      - Leech
+      - Range
+      - DoubleAttack
+  魔法:
+    zh: 魔法
+    en: Magic
+    size: 12
+    group_count: 4
+    substats:
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +3~5%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    - zh: 近戰傷害
+      key: DamageMelee
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 近戰傷害
+    - zh: 魔法傷害
+      key: DamageMagic
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法傷害
+    - zh: 施法速度
+      key: CastSpd
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 施法速度
+    - zh: 魔力消耗
+      key: MpCost
+      value_range: -7~-10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 魔力消耗
+    - zh: 攻擊速度
+      key: AtkSpd
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊速度
+    - zh: 攻擊
+      key: Atk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 攻擊
+    - zh: 魔法攻擊
+      key: Matk
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 20.0
+      displayed_as: 魔法攻擊
+    - zh: 冷卻恢復
+      key: CooldownRecovery
+      value_range: +7~10
+      group: 4
+      within_group_probability_pct: 33.0
+      displayed_as: 冷卻恢復
+    - zh: 治療量
+      key: Healing
+      value_range: +7~10
+      group: 4
+      within_group_probability_pct: 33.0
+      displayed_as: 治療量
+    - zh: 施法距離
+      key: CastRange
+      value_range: '+1'
+      group: 4
+      within_group_probability_pct: 33.0
+      displayed_as: 施法距離
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 近戰傷害
+      - 魔法傷害
+      keys:
+      - DamageMelee
+      - DamageMagic
+    - group: 3
+      each_probability_pct: 20.0
+      members:
+      - 施法速度
+      - 魔力消耗
+      - 攻擊速度
+      - 攻擊
+      - 魔法攻擊
+      keys:
+      - CastSpd
+      - MpCost
+      - AtkSpd
+      - Atk
+      - Matk
+    - group: 4
+      each_probability_pct: 33.0
+      members:
+      - 冷卻恢復
+      - 治療量
+      - 施法距離
+      keys:
+      - CooldownRecovery
+      - Healing
+      - CastRange
+armor_pools:
+  胸甲:
+    zh: 胸甲
+    en: null
+    size: 10
+    group_count: 5
+    substats:
+    - zh: 最大生命
+      key: HpMult
+      value_range: +7~10%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大生命%
+    - zh: 最大魔法
+      key: MpMult
+      value_range: +7~10%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大魔法%
+    - zh: 物理防禦
+      key: Def
+      value_range: +7~10
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 物理防禦
+    - zh: 魔法防禦
+      key: Mdef
+      value_range: +7~10
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法防禦
+    - zh: 物理防禦
+      key: DefMult
+      value_range: +3~5%
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 物理防禦%
+    - zh: 魔法防禦
+      key: MdefMult
+      value_range: +3~5%
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法防禦%
+    - zh: 受到近戰傷害
+      key: DamageFromMelee
+      value_range: -3~-5
+      group: 4
+      within_group_probability_pct: 50.0
+      displayed_as: 受到近戰傷害
+    - zh: 受到魔法傷害
+      key: DamageFromMagic
+      value_range: -3~-5
+      group: 4
+      within_group_probability_pct: 50.0
+      displayed_as: 受到魔法傷害
+    - zh: 受到治療
+      key: HealingReceived
+      value_range: +7~10
+      group: 5
+      within_group_probability_pct: 50.0
+      displayed_as: 受到治療
+    - zh: 完美閃避
+      key: PerfectDodge
+      value_range: +3~5
+      group: 5
+      within_group_probability_pct: 50.0
+      displayed_as: 完美閃避
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 最大生命%
+      - 最大魔法%
+      keys:
+      - HpMult
+      - MpMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 物理防禦
+      - 魔法防禦
+      keys:
+      - Def
+      - Mdef
+    - group: 3
+      each_probability_pct: 50.0
+      members:
+      - 物理防禦%
+      - 魔法防禦%
+      keys:
+      - DefMult
+      - MdefMult
+    - group: 4
+      each_probability_pct: 50.0
+      members:
+      - 受到近戰傷害
+      - 受到魔法傷害
+      keys:
+      - DamageFromMelee
+      - DamageFromMagic
+    - group: 5
+      each_probability_pct: 50.0
+      members:
+      - 受到治療
+      - 完美閃避
+      keys:
+      - HealingReceived
+      - PerfectDodge
+  頭飾:
+    zh: 頭飾
+    en: null
+    size: 8
+    group_count: 4
+    substats:
+    - zh: 最大生命
+      key: HpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大生命%
+    - zh: 最大魔法
+      key: MpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大魔法%
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    - zh: 攻擊
+      key: Atk
+      value_range: +2~3
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊
+    - zh: 魔法攻擊
+      key: Matk
+      value_range: +2~3
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊
+    - zh: 物理防禦
+      key: Def
+      value_range: +3~5
+      group: 4
+      within_group_probability_pct: 50.0
+      displayed_as: 物理防禦
+    - zh: 魔法防禦
+      key: Mdef
+      value_range: +3~5
+      group: 4
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法防禦
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 最大生命%
+      - 最大魔法%
+      keys:
+      - HpMult
+      - MpMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+    - group: 3
+      each_probability_pct: 50.0
+      members:
+      - 攻擊
+      - 魔法攻擊
+      keys:
+      - Atk
+      - Matk
+    - group: 4
+      each_probability_pct: 50.0
+      members:
+      - 物理防禦
+      - 魔法防禦
+      keys:
+      - Def
+      - Mdef
+  飾品:
+    zh: 飾品
+    en: null
+    size: 7
+    group_count: 3
+    substats:
+    - zh: 最大生命
+      key: HpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大生命%
+    - zh: 最大魔法
+      key: MpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大魔法%
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    - zh: 暴擊
+      key: Crit
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 33.0
+      displayed_as: 暴擊
+    - zh: 命中
+      key: Hit
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 33.0
+      displayed_as: 命中
+    - zh: 攻擊速度
+      key: AtkSpd
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 33.0
+      displayed_as: 攻擊速度
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 最大生命%
+      - 最大魔法%
+      keys:
+      - HpMult
+      - MpMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+    - group: 3
+      each_probability_pct: 33.0
+      members:
+      - 暴擊
+      - 命中
+      - 攻擊速度
+      keys:
+      - Crit
+      - Hit
+      - AtkSpd
+  腿部裝備:
+    zh: 腿部裝備
+    en: null
+    size: 7
+    group_count: 4
+    substats:
+    - zh: 生命回復
+      key: HpRegenMult
+      value_range: +17~25%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 生命回復%
+    - zh: 魔法回復
+      key: MpRegenMult
+      value_range: +17~25%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法回復%
+    - zh: 吸血
+      key: Leech
+      value_range: +3~5
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 吸血
+    - zh: 施法速度
+      key: CastSpd
+      value_range: +7~10
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 施法速度
+    - zh: 閃避
+      key: Flee
+      value_range: +10~15
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 閃避
+    - zh: 完美閃避
+      key: PerfectDodge
+      value_range: +3~5
+      group: 3
+      within_group_probability_pct: 50.0
+      displayed_as: 完美閃避
+    - zh: 魔力消耗
+      key: MpCost
+      value_range: -7~-10
+      group: 4
+      within_group_probability_pct: 100.0
+      displayed_as: 魔力消耗
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 生命回復%
+      - 魔法回復%
+      keys:
+      - HpRegenMult
+      - MpRegenMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 吸血
+      - 施法速度
+      keys:
+      - Leech
+      - CastSpd
+    - group: 3
+      each_probability_pct: 50.0
+      members:
+      - 閃避
+      - 完美閃避
+      keys:
+      - Flee
+      - PerfectDodge
+    - group: 4
+      each_probability_pct: 100.0
+      members:
+      - 魔力消耗
+      keys:
+      - MpCost
+  鞋子:
+    zh: 鞋子
+    en: null
+    size: 4
+    group_count: 4
+    substats:
+    - zh: 攻擊速度
+      key: AtkSpd
+      value_range: +7~10
+      group: 1
+      within_group_probability_pct: 100.0
+      displayed_as: 攻擊速度
+    - zh: 移動速度
+      key: MoveSpd
+      value_range: +7~10
+      group: 2
+      within_group_probability_pct: 100.0
+      displayed_as: 移動速度
+    - zh: 施法速度
+      key: CastSpd
+      value_range: +7~10
+      group: 3
+      within_group_probability_pct: 100.0
+      displayed_as: 施法速度
+    - zh: 攻速上限
+      key: AtkSpdLimit
+      value_range: '+1'
+      group: 4
+      within_group_probability_pct: 100.0
+      displayed_as: 攻速上限
+    groups:
+    - group: 1
+      each_probability_pct: 100.0
+      members:
+      - 攻擊速度
+      keys:
+      - AtkSpd
+    - group: 2
+      each_probability_pct: 100.0
+      members:
+      - 移動速度
+      keys:
+      - MoveSpd
+    - group: 3
+      each_probability_pct: 100.0
+      members:
+      - 施法速度
+      keys:
+      - CastSpd
+    - group: 4
+      each_probability_pct: 100.0
+      members:
+      - 攻速上限
+      keys:
+      - AtkSpdLimit
+  神器:
+    zh: 神器
+    en: null
+    size: 4
+    group_count: 2
+    substats:
+    - zh: 最大生命
+      key: HpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大生命%
+    - zh: 最大魔法
+      key: MpMult
+      value_range: +1~2%
+      group: 1
+      within_group_probability_pct: 50.0
+      displayed_as: 最大魔法%
+    - zh: 攻擊
+      key: AtkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 攻擊%
+    - zh: 魔法攻擊
+      key: MatkMult
+      value_range: +1~2%
+      group: 2
+      within_group_probability_pct: 50.0
+      displayed_as: 魔法攻擊%
+    groups:
+    - group: 1
+      each_probability_pct: 50.0
+      members:
+      - 最大生命%
+      - 最大魔法%
+      keys:
+      - HpMult
+      - MpMult
+    - group: 2
+      each_probability_pct: 50.0
+      members:
+      - 攻擊%
+      - 魔法攻擊%
+      keys:
+      - AtkMult
+      - MatkMult
+pool_size_verification:
+  note: The parenthesised numbers in the mech entry (「匕首（近戰 18／遠程 10）」) are WEAPON COUNTS, not pool sizes.
+    They count how many dagger/mace/spear items are bound to each pool. The actual pool sizes come from
+    SV_DB.subpools.
+  pool_sizes_from_subpools:
+    近戰: 13
+    遠程: 13
+    魔法: 12
+    胸甲: 10
+    頭飾: 8
+    飾品: 7
+    腿部裝備: 7
+    鞋子: 4
+    神器: 4
+  weapon_counts_stated_in_mech_note:
+    匕首:
+      近戰: 18
+      遠程: 10
+    釘錘:
+      近戰: 8
+      魔法: 10
+    長槍:
+      近戰: 10
+      遠程: 1
+  weapon_counts_from_item_data:
+    匕首:
+      近戰: 17
+      遠程: 11
+    釘錘:
+      近戰: 8
+      魔法: 10
+    長槍:
+      近戰: 10
+      遠程: 1
+  agree: false
+weapon_type_to_pool:
+  法杖:
+    zh: 法杖
+    en: Wand
+    pools:
+      魔法: 32
+    item_count: 32
+    primary_pool: 魔法
+    mixed: false
+  匕首:
+    zh: 匕首
+    en: Dagger
+    pools:
+      近戰: 17
+      遠程: 11
+    item_count: 28
+    primary_pool: 近戰
+    mixed: true
+  劍:
+    zh: 劍
+    en: Sword
+    pools:
+      近戰: 26
+    item_count: 26
+    primary_pool: 近戰
+    mixed: false
+  斧:
+    zh: 斧
+    en: Axe
+    pools:
+      近戰: 18
+    item_count: 18
+    primary_pool: 近戰
+    mixed: false
+  釘錘:
+    zh: 釘錘
+    en: Mace
+    pools:
+      魔法: 10
+      近戰: 8
+    item_count: 18
+    primary_pool: 魔法
+    mixed: true
+  書:
+    zh: 書
+    en: Book
+    pools:
+      魔法: 11
+    item_count: 11
+    primary_pool: 魔法
+    mixed: false
+  長槍:
+    zh: 長槍
+    en: Spear
+    pools:
+      近戰: 10
+      遠程: 1
+    item_count: 11
+    primary_pool: 近戰
+    mixed: true
+  弓:
+    zh: 弓
+    en: Bow
+    pools:
+      遠程: 10
+    item_count: 10
+    primary_pool: 遠程
+    mixed: false
+  鐮刀:
+    zh: 鐮刀
+    en: Scythe
+    pools:
+      近戰: 7
+    item_count: 7
+    primary_pool: 近戰
+    mixed: false
+  手槍:
+    zh: 手槍
+    en: Pistol
+    pools:
+      遠程: 6
+    item_count: 6
+    primary_pool: 遠程
+    mixed: false
+  步槍:
+    zh: 步槍
+    en: Rifle
+    pools:
+      遠程: 4
+    item_count: 4
+    primary_pool: 遠程
+    mixed: false
+  霰彈槍:
+    zh: 霰彈槍
+    en: Shotgun
+    pools:
+      遠程: 3
+    item_count: 3
+    primary_pool: 遠程
+    mixed: false
+  加特林機槍:
+    zh: 加特林機槍
+    en: Gatling Gun
+    pools:
+      遠程: 2
+    item_count: 2
+    primary_pool: 遠程
+    mixed: false
+  拳刃:
+    zh: 拳刃
+    en: Katar
+    pools:
+      近戰: 2
+    item_count: 2
+    primary_pool: 近戰
+    mixed: false
+  樂器:
+    zh: 樂器
+    en: Instrument
+    pools:
+      魔法: 2
+    item_count: 2
+    primary_pool: 魔法
+    mixed: false
+  發射器:
+    zh: 發射器
+    en: Launcher
+    pools:
+      遠程: 2
+    item_count: 2
+    primary_pool: 遠程
+    mixed: false
+  雙刃:
+    zh: 雙刃
+    en: Twinblade
+    pools:
+      近戰: 2
+    item_count: 2
+    primary_pool: 近戰
+    mixed: false
+weapon_pool_exceptions:
+  匕首_to_遠程:
+    weapon_type_zh: 匕首
+    weapon_type_en: Dagger
+    default_pool: 近戰
+    deviating_pool: 遠程
+    count_from_item_data: 11
+    count_stated_in_mech_note: 10
+    items:
+    - c: 暮刃
+      e: Duskedge
+      i: EchoShuriken
+    - c: 蝕之苦無
+      e: Eclipse Kunai
+      i: Eclipse Kunai
+    - c: 火舌苦無
+      e: Flame Tongue Kunai
+      i: Flame Tongue Kunai
+    - c: 烈焰爆發苦無
+      e: Flameburst Kunai
+      i: Flameburst Kunai
+    - c: 霜脊苦無
+      e: Frostspire Kunai
+      i: Frostspire Kunai
+    - c: 風魔手裏劍
+      e: Fuma Shuriken
+      i: Shuriken
+    - c: 苦無
+      e: Kunai
+      i: Kunai
+    - c: 幻影苦無
+      e: Phantom Kunai
+      i: Phantom Kunai
+    - c: 利刃苦無
+      e: Razor Kunai
+      i: Razor Kunai
+    - c: 喚風苦無
+      e: Stormcall Kunai
+      i: Stormcall Kunai
+    - c: 刻風者
+      e: Windcarver
+      i: Windcarver
+    listed_in_mech_note:
+    - 苦無
+    - 利刃苦無
+    - 火舌苦無
+    - 烈焰爆發苦無
+    - 霜脊苦無
+    - 喚風苦無
+    - 幻影苦無
+    - 蝕之苦無
+    - 刻風者
+    - 風魔手裏劍
+    in_data_but_not_in_note:
+    - 暮刃
+    in_note_but_not_in_data: []
+  釘錘_to_近戰:
+    weapon_type_zh: 釘錘
+    weapon_type_en: Mace
+    default_pool: 魔法
+    deviating_pool: 近戰
+    count_from_item_data: 8
+    count_stated_in_mech_note: 8
+    items:
+    - c: 敲擊棒
+      e: Bonk Stick
+      i: BonkStick
+    - c: 破碎之首
+      e: Breakerhead
+      i: Breakerhead
+    - c: 雙渡鴉喙
+      e: Double Ravenbeak
+      i: Double Ravenbeak
+    - c: 碎墓者
+      e: Gravestone Breaker
+      i: Gravestone Breaker
+    - c: 鐵晨星錘
+      e: Iron Morningstar
+      i: Iron Morningstar
+    - c: 光滅
+      e: Luxbane
+      i: Luxbane
+    - c: 錘
+      e: Mace
+      i: Mace
+    - c: 尖刺棍棒
+      e: Spiked Club
+      i: Spiked Club
+    listed_in_mech_note:
+    - 光輝權杖
+    - 天藍權杖
+    - 午夜綻放
+    - 大師之錘
+    - 寶冠錘
+    - 曙星
+    - 水晶重錘
+    - 符文粉碎者
+    - 陽冠錘
+    - 黃金錘
+    in_data_but_not_in_note:
+    - 光滅
+    - 尖刺棍棒
+    - 敲擊棒
+    - 破碎之首
+    - 碎墓者
+    - 錘
+    - 鐵晨星錘
+    - 雙渡鴉喙
+    in_note_but_not_in_data:
+    - 光輝權杖
+    - 天藍權杖
+    - 午夜綻放
+    - 大師之錘
+    - 寶冠錘
+    - 曙星
+    - 水晶重錘
+    - 符文粉碎者
+    - 陽冠錘
+    - 黃金錘
+  長槍_to_遠程:
+    weapon_type_zh: 長槍
+    weapon_type_en: Spear
+    default_pool: 近戰
+    deviating_pool: 遠程
+    count_from_item_data: 1
+    count_stated_in_mech_note: 1
+    items:
+    - c: 風暴穿刺者
+      e: Stormpiercer
+      i: Stormpiercer
+    listed_in_mech_note:
+    - 風暴穿刺者
+    in_data_but_not_in_note: []
+    in_note_but_not_in_data: []
+single_pool_weapon_types_stated:
+  quote_zh: 單一池的：劍／斧／鐮刀／雙刃／拳刃→近戰；弓／手槍／步槍／霰彈槍／發射器／加特林→遠程；法杖／書／豎琴→魔法。
+  parsed:
+    近戰:
+    - 劍
+    - 斧
+    - 鐮刀
+    - 雙刃
+    - 拳刃
+    遠程:
+    - 弓
+    - 手槍
+    - 步槍
+    - 霰彈槍
+    - 發射器
+    - 加特林
+    魔法:
+    - 法杖
+    - 書
+    - 豎琴
+  naming_notes:
+  - 'The note writes 加特林; the item data slot is 加特林機槍 (WEAPON_EN: Gatling Gun).'
+  - 'The note writes 豎琴 (harp/lyre); the item data slot is 樂器 (WEAPON_EN: Instrument) and contains 光輝豎琴
+    Radiant Lyra and 魯特琴 Lute — both 魔法 pool, so the rule holds.'
+  - The note writes 長槍 for spears; mech.weaponTable calls the type 矛 Spear. Item data uses 長槍.
+  - 書 Book (11 items, 魔法 pool) is a WEAPON slot and is distinct from 魔導書 Grimoire, which is a separate
+    category with no pool.
+  cross_checked_against_item_data:
+    近戰:
+      劍:
+        近戰: 26
+      斧:
+        近戰: 18
+      鐮刀:
+        近戰: 7
+      雙刃:
+        近戰: 2
+      拳刃:
+        近戰: 2
+    遠程:
+      弓:
+        遠程: 10
+      手槍:
+        遠程: 6
+      步槍:
+        遠程: 4
+      霰彈槍:
+        遠程: 3
+      發射器:
+        遠程: 2
+    魔法:
+      法杖:
+        魔法: 32
+      書:
+        魔法: 11
+armor_slot_to_pool:
+  頭飾:
+    zh: 頭飾
+    en: null
+    pools:
+      頭飾: 116
+    item_count: 116
+    primary_pool: 頭飾
+    mixed: false
+  輔助:
+    zh: 輔助
+    en: null
+    pools:
+      頭飾: 79
+    item_count: 79
+    primary_pool: 頭飾
+    mixed: false
+  臉部:
+    zh: 臉部
+    en: null
+    pools:
+      頭飾: 35
+      (no pool field): 16
+    item_count: 51
+    primary_pool: 頭飾
+    mixed: false
+  飾品:
+    zh: 飾品
+    en: null
+    pools:
+      飾品: 45
+    item_count: 45
+    primary_pool: 飾品
+    mixed: false
+  胸甲:
+    zh: 胸甲
+    en: null
+    pools:
+      胸甲: 35
+      (no pool field): 2
+    item_count: 37
+    primary_pool: 胸甲
+    mixed: false
+  鞋子:
+    zh: 鞋子
+    en: null
+    pools:
+      鞋子: 35
+      (no pool field): 2
+    item_count: 37
+    primary_pool: 鞋子
+    mixed: false
+  腿部裝備:
+    zh: 腿部裝備
+    en: null
+    pools:
+      腿部裝備: 33
+      (no pool field): 2
+    item_count: 35
+    primary_pool: 腿部裝備
+    mixed: false
+  盾牌:
+    zh: 盾牌
+    en: Shield
+    pools:
+      胸甲: 26
+      (no pool field): 1
+    item_count: 27
+    primary_pool: 胸甲
+    mixed: false
+armor_slot_mapping_prose:
+  quote_zh: 防具這邊單純得多，直接看部位：頭部・臉部・背部共用頭部池，盾牌用胸甲池，胸甲・腿部・鞋子・飾品各自一池。**魔導書沒有潛力池**，洗不出副屬性。
+  reading:
+    頭飾 (head): 頭飾 pool
+    臉部 (face): 頭飾 pool
+    輔助 (back/utility): 頭飾 pool
+    盾牌 (shield): 胸甲 pool
+    胸甲 (chest): 胸甲 pool
+    腿部裝備 (legs): 腿部裝備 pool
+    鞋子 (shoes): 鞋子 pool
+    飾品 (accessory): 飾品 pool
+    魔導書 (grimoire): null
+substat_count_caps:
+  primary_source:
+    mech_entry: 附加屬性（潛力）實際值
+    quote_zh: 洗裝備的隱藏加成（潛力／附加屬性）。品質越高數值越接近上限，就算洗最差也有約 2/3。條數上限：武器 5 條、其他部位 4 條；再用成長精華加一條之後，最多是武器 6 條、其他部位
+      5 條。神器固定 3 條。
+    reading:
+      weapon: 5
+      other_slots: 4
+      with_growth_essence_成長精華:
+        weapon: 6
+        other_slots: 5
+      artifact_神器: 3
+  per_slot_breakdown:
+    mech_entry: 整理：一件裝備最多幾條、分別是什麼
+    quote_math_zh: 武器 5 條＝分組4＋主屬性1　頭部/臉部/背部/胸甲/腿部/鞋子/盾牌 4 條　飾品 3 條　神器 2 條　魔導書 0 條
+    quote_p_zh: '・**武器**：分組給 4 條（攻擊%類／傷害類／暴擊命中類／暴傷吸血類各一），再加 1 條主屬性，合計 5 條。
+
+      ・**胸甲**：有 5 組但上限 4 → 每件必定少一組，少哪組隨機。
+
+      ・**頭部・臉部・背部・腿部・鞋子・盾牌**：上限同樣是 4 條。
+
+      ・**飾品**：只有 3 組，開到 3 條就滿了，再多也加不進去。
+
+      ・**神器**：2 組共 2 條。
+
+      ・**魔導書**：沒有候選屬性，一條也洗不出來——它不吃精華。
+
+      ★這裡講的是**洗出來的**條數。裝備本身另外還會固定帶 1～5 條屬性（少數多達 9 條），那些是裝備自帶的、洗不掉也不佔潛力格。所以一把武器看起來常常有六、七行，其中只有最多 5 行是潛力洗出來的。'
+    quote_note_zh: 部位的上限來自遊戲本身：武器 5、其餘部位一律 4。實際能開到幾條還會被該部位的分組數卡住——飾品只有 3 組、神器只有 2 組，所以就算上限是 4 也開不到 4。
+    reading:
+      武器: 5
+      頭飾: 4
+      臉部: 4
+      輔助(背部): 4
+      胸甲: 4
+      腿部裝備: 4
+      鞋子: 4
+      盾牌: 4
+      飾品: 3
+      神器: 2
+      魔導書: 0
+  first_line_rule:
+    mech_entry: 第五條是哪來的？主屬性不吃分組
+    quote_math_zh: 武器＝4 條分組屬性 ＋ 1 條主屬性 ＝ 5 條　／　其他部位＝4 條（分組已滿）
+    quote_p_zh: '六個主屬性（力量／體力／敏捷／靈巧／智力／幸運）不在部位清單裡，是額外放行的，而且**固定佔第一條**——交易所的進階篩選中，第一格只列得出這六個。
+
+      所以武器的 5 條＝主屬性 1 條 ＋ 武器清單 4 條；其他部位的 4 條＝主屬性 1 條 ＋ 部位清單 3 條。
+
+      神器同理，只是清單短：第一條是主屬性，第二、三條都從「攻擊／生命值／魔法攻擊／魔法值」四選一，兩格的候選完全一樣。'
+    main_stats:
+    - zh: 力量
+      key: Str
+    - zh: 體力
+      key: Vit
+    - zh: 敏捷
+      key: Agi
+    - zh: 靈巧
+      key: Dex
+    - zh: 智力
+      key: Int
+    - zh: 幸運
+      key: Luk
+    main_stat_value_range: 2~3 (cap 3) — 「主屬性的數值固定是 2～3（上限 3）」
+    reading: Line 1 is always one of the six main stats (力量/體力/敏捷/靈巧/智力/幸運) and is NOT drawn from the
+      pool. So weapon 5 = 1 main stat + 4 from the pool groups; other slots 4 = 1 main stat + 3 from the
+      pool groups.
+  conflicting_statements:
+  - where: item-detail renderer, 潛力副屬性候選 Potential Substats section
+    quote_zh: 掉落時最多隨機生成 3 條下列副屬性，數值於標示範圍內隨機。改造請至主城找 神器師 Artificer（帶精華＋裝備）：每條需 4~5 潛力值＋100,000 金幣，道具潛力值約
+      17~20（各別實例、非固定）。精華作用：流動＝重骰數值、毀滅＝重骰類型、成長＝新增一條、重生＝鎖定一條重骰其餘、混沌＝全洗。
+    conflict: Says at most 3 substats are rolled on drop and each reroll costs 4~5 potential + 100,000
+      gold, while mech entries 精華的花費 say 2~5 potential + 25,000~100,000 gold depending on essence, and
+      the caps are 5/4 (6/5 with 成長精華). Treat the mech entries as the detailed source.
+  - where: item-detail renderer, 裝備規格 Equipment spec row
+    quote_zh: 潛力值 Potential：最高 20 · 可改 3 條
+    conflict: Hard-coded for every item; mech entry 潛力點數 says weapons roll 17~20 and all other slots 9~12.
+  artifact_group_conflict:
+    where: mech 第五條是哪來的？主屬性不吃分組 vs mech 附加屬性是怎麼抽出來的
+    conflict: The first says the artifact's lines 2 and 3 are each a free 4-way pick from 攻擊／生命值／魔法攻擊／魔法值
+      ('兩格的候選完全一樣'), the second splits the same 4 candidates into 2 groups of 2 (最大生命%／最大魔法% and 攻擊%／魔法攻擊%).
+      SV_DB.subpools['神器'] holds exactly those 4 (HpMult, MpMult, AtkMult, MatkMult) but carries no group
+      markers, so which reading is right is not resolvable from the page.
+  artifact_note: 神器 is fixed at 3 substats per 附加屬性（潛力）實際值, but 整理：一件裝備最多幾條 says 神器 has only 2 groups
+    so only 2 group-drawn lines; combined with the always-present main stat that gives 3 total. SV_DB.subpools
+    has a 神器 pool (4 candidates, 2 groups) but no item in data.artifact carries a `pool` field, so the
+    site never renders it.
+  grimoire_note: '魔導書 (Grimoire) has no pool at all: data.grimoire items have no `pool` field, and 武器的潛力池不是看武器種類
+    states 「魔導書沒有潛力池」，洗不出副屬性.'
+equipment_with_no_pool_field:
+- c: 暮壁壘
+  e: Duskbulwark
+  slot: 盾牌
+- c: 暮之鎧
+  e: Dusk Armor
+  slot: 胸甲
+- c: 暮之長袍
+  e: Dusk Robe
+  slot: 胸甲
+- c: 暮之護脛
+  e: Dusk Greaves
+  slot: 腿部裝備
+- c: 暮之腿甲
+  e: Dusk Leggings
+  slot: 腿部裝備
+- c: 完美力道翼耳
+  e: Perfect Wing Ears of Force
+  slot: 臉部
+- c: 完美生命翼耳
+  e: Perfect Wing Ears of Life
+  slot: 臉部
+- c: 完美魔法翼耳
+  e: Perfect Wing Ears of Magic
+  slot: 臉部
+- c: 完美穿透翼耳
+  e: Perfect Wing Ears of Piercing
+  slot: 臉部
+- c: 完美強力翼耳
+  e: Perfect Wing Ears of Power
+  slot: 臉部
+- c: 完美精準翼耳
+  e: Perfect Wing Ears of Precision
+  slot: 臉部
+- c: 完美回復翼耳
+  e: Perfect Wing Ears of Recovery
+  slot: 臉部
+- c: 完美速度翼耳
+  e: Perfect Wing Ears of Speed
+  slot: 臉部
+- c: 力道翼耳
+  e: Wing Ears of Force
+  slot: 臉部
+- c: 生命翼耳
+  e: Wing Ears of Life
+  slot: 臉部
+- c: 魔法翼耳
+  e: Wing Ears of Magic
+  slot: 臉部
+- c: 穿透翼耳
+  e: Wing Ears of Piercing
+  slot: 臉部
+- c: 強力翼耳
+  e: Wing Ears of Power
+  slot: 臉部
+- c: 精準翼耳
+  e: Wing Ears of Precision
+  slot: 臉部
+- c: 回復翼耳
+  e: Wing Ears of Recovery
+  slot: 臉部
+- c: 速度翼耳
+  e: Wing Ears of Speed
+  slot: 臉部
+- c: 暮之靴
+  e: Dusk Boots
+  slot: 鞋子
+- c: 暮之鞋
+  e: Dusk Shoes
+  slot: 鞋子
+source_quotes:
+  pool_binding:
+    g: 道具與強化
+    k: 武器的潛力池不是看武器種類
+    math: 每把武器綁定「近戰／遠程／魔法」其中一個潛力池，同一種武器可能分屬不同池
+    ex: 苦無與手裏劍雖然算匕首，卻走遠程池；權杖類的釘錘走魔法池
+    note: '三種武器是混的，其餘都是單一池：
+
+      ・**匕首**（近戰 18／遠程 10）走遠程池的是：苦無、利刃苦無、火舌苦無、烈焰爆發苦無、霜脊苦無、喚風苦無、幻影苦無、蝕之苦無、刻風者、風魔手裏劍。
+
+      ・**釘錘**（近戰 8／魔法 10）走魔法池的是：光輝權杖、天藍權杖、午夜綻放、大師之錘、寶冠錘、曙星、水晶重錘、符文粉碎者、陽冠錘、黃金錘。
+
+      ・**長槍**（近戰 10／遠程 1）走遠程池的只有：風暴穿刺者。
+
+      單一池的：劍／斧／鐮刀／雙刃／拳刃→近戰；弓／手槍／步槍／霰彈槍／發射器／加特林→遠程；法杖／書／豎琴→魔法。'
+    p: '挑武器時別只看種類。潛力能洗出什麼，是由那把武器綁定的「池」決定的——同樣是匕首，一般匕首洗得到暴擊、命中、連擊那些近戰屬性；苦無系列卻是走遠程池，洗得到射程。同樣是釘錘，權杖類走魔法池洗得到施法速度與冷卻。想清楚要哪些副屬性，先確認那把武器是哪個池。
+
+      防具這邊單純得多，直接看部位：頭部・臉部・背部共用頭部池，盾牌用胸甲池，胸甲・腿部・鞋子・飾品各自一池。**魔導書沒有潛力池**，洗不出副屬性。'
+  line_counts:
+    g: 道具與強化
+    k: 整理：一件裝備最多幾條、分別是什麼
+    math: 武器 5 條＝分組4＋主屬性1　頭部/臉部/背部/胸甲/腿部/鞋子/盾牌 4 條　飾品 3 條　神器 2 條　魔導書 0 條
+    p: '・**武器**：分組給 4 條（攻擊%類／傷害類／暴擊命中類／暴傷吸血類各一），再加 1 條主屬性，合計 5 條。
+
+      ・**胸甲**：有 5 組但上限 4 → 每件必定少一組，少哪組隨機。
+
+      ・**頭部・臉部・背部・腿部・鞋子・盾牌**：上限同樣是 4 條。
+
+      ・**飾品**：只有 3 組，開到 3 條就滿了，再多也加不進去。
+
+      ・**神器**：2 組共 2 條。
+
+      ・**魔導書**：沒有候選屬性，一條也洗不出來——它不吃精華。
+
+      ★這裡講的是**洗出來的**條數。裝備本身另外還會固定帶 1～5 條屬性（少數多達 9 條），那些是裝備自帶的、洗不掉也不佔潛力格。所以一把武器看起來常常有六、七行，其中只有最多 5 行是潛力洗出來的。'
+    ex: 想開滿的話，武器是唯一能到 5 條的部位
+    note: 部位的上限來自遊戲本身：武器 5、其餘部位一律 4。實際能開到幾條還會被該部位的分組數卡住——飾品只有 3 組、神器只有 2 組，所以就算上限是 4 也開不到 4。
+  roll_groups:
+    g: 道具與強化
+    k: 附加屬性是怎麼抽出來的
+    math: 第 1 條固定是六個主屬性之一；其餘＝隨機選幾個「組」，每個被選到的組出一條
+    p: '附加屬性**依部位分池**：近戰武器、魔法武器、遠程武器、頭部、胸甲、腿部、鞋子、飾品、神器各有一份清單，而每份清單又切成幾個**組**。
+
+      **第一條固定是六個主屬性之一**（力量／體力／敏捷／靈巧／智力／幸運），不從部位清單裡抽。
+
+      其餘的條數會對應到隨機選中的幾個組，**每個被選到的組出一條**，組內均勻抽。所以**條號和組號沒有固定對應**——同樣是第二條，這件可能是防禦、那件可能是攻擊%。
+
+      ★**同一個屬性可能出現兩次**：當條數比組數多時（例如武器最多 5 條、卻只有 4 組），就會有一組被選中兩次，兩條的數值各自獨立決定。
+
+      下面每一組後面的百分比，是**那一組被選到之後、組內各項的機率**。'
+    ex: '【近戰武器】4 組　①攻擊%／魔法攻擊%（各 50%）　②近戰傷害／魔法傷害（各 50%）　③暴擊／命中／攻擊速度／攻擊／魔法攻擊（各 20%）　④暴擊傷害／吸血／連鎖／雙重攻擊（各 25%）
+
+      【遠程武器】4 組　①攻擊%／魔法攻擊%（各 50%）　②遠程傷害／魔法傷害（各 50%）　③暴擊／命中／攻擊速度／攻擊／魔法攻擊（各 20%）　④暴擊傷害／吸血／攻擊距離／雙重攻擊（各 25%）
+
+      【魔法武器】4 組　①攻擊%／魔法攻擊%（各 50%）　②近戰傷害／魔法傷害（各 50%）　③施法速度／魔力消耗／攻擊速度／攻擊／魔法攻擊（各 20%）　④冷卻恢復／治療量／施法距離（各 33%）
+
+      【胸甲】5 組　①最大生命%／最大魔法%（各 50%）　②物理防禦／魔法防禦（各 50%）　③物理防禦%／魔法防禦%（各 50%）　④受到近戰傷害／受到魔法傷害（各 50%）　⑤受到治療／完美閃避（各
+      50%）
+
+      【頭部·臉部·背部】4 組　①最大生命%／最大魔法%（各 50%）　②攻擊%／魔法攻擊%（各 50%）　③攻擊／魔法攻擊（各 50%）　④物理防禦／魔法防禦（各 50%）
+
+      【飾品】3 組　①最大生命%／最大魔法%（各 50%）　②攻擊%／魔法攻擊%（各 50%）　③暴擊／命中／攻擊速度（各 33%）
+
+      【腿部】4 組　①生命回復%／魔法回復%（各 50%）　②吸血／施法速度（各 50%）　③閃避／完美閃避（各 50%）　④魔力消耗（各 100%）
+
+      【鞋子】4 組　①攻擊速度（各 100%）　②移動速度（各 100%）　③施法速度（各 100%）　④攻速上限（各 100%）（每組只有一項，等於固定會出）
+
+      【神器】2 組　①最大生命%／最大魔法%（各 50%）　②攻擊%／魔法攻擊%（各 50%）'
+  fifth_line:
+    g: 道具與強化
+    k: 第五條是哪來的？主屬性不吃分組
+    math: 武器＝4 條分組屬性 ＋ 1 條主屬性 ＝ 5 條　／　其他部位＝4 條（分組已滿）
+    p: '六個主屬性（力量／體力／敏捷／靈巧／智力／幸運）不在部位清單裡，是額外放行的，而且**固定佔第一條**——交易所的進階篩選中，第一格只列得出這六個。
+
+      所以武器的 5 條＝主屬性 1 條 ＋ 武器清單 4 條；其他部位的 4 條＝主屬性 1 條 ＋ 部位清單 3 條。
+
+      神器同理，只是清單短：第一條是主屬性，第二、三條都從「攻擊／生命值／魔法攻擊／魔法值」四選一，兩格的候選完全一樣。'
+    ex: 主屬性的數值固定是 2～3（上限 3），跟其他屬性一樣最差也有 2/3
+  actual_value:
+    g: 道具與強化
+    k: 附加屬性（潛力）實際值
+    math: 實際值 = 屬性上限 × (0.667 + 0.333 × 品質% ÷ 100)
+    ex: 品質 0% → 拿上限的 66.7%；品質 100% → 拿滿 100%（洗再差也有 2/3）
+    note: ''
+    p: 洗裝備的隱藏加成（潛力／附加屬性）。品質越高數值越接近上限，就算洗最差也有約 2/3。條數上限：武器 5 條、其他部位 4 條；再用成長精華加一條之後，最多是武器 6 條、其他部位 5 條。神器固定
+      3 條。
+  potential_pts:
+    g: 道具與強化
+    k: 潛力點數（每件裝備的重鑄額度）
+    math: 武器：17～20 點　／　其餘部位：9～12 點（撿到那一刻隨機決定，之後不會變）
+    p: 每件裝備出生時就帶著一份「潛力」，用精華重鑄會扣掉，扣完就不能再洗了。武器的額度是防具的兩倍左右，所以武器才是值得砸精華的地方。
+    ex: 同一把劍可能 17 點也可能 20 點，撿到就固定了，不會回補
+    note: 這兩個範圍是遊戲固定的：撿到武器時在 17～20 之間隨機取一個整數，其他部位在 9～12 之間，四種數字機率相同。★魔導書雖然也會拿到一個數字，但它沒有任何可洗的副屬性，潛力對它沒有作用。
+  essences:
+    g: 道具與強化
+    k: 五種精華各自的作用
+    math: 流動＝洗數值　成長＝加一條　毀滅＝洗類型　重生＝鎖一條洗其他　混沌＝燒光剩餘潛力
+    p: '・流動精華：重新隨機「選定那條」附加屬性的數值。
+
+      ・成長精華：新增一條隨機附加屬性。
+
+      ・毀滅精華：重新隨機「選定那條」附加屬性的類型。
+
+      ・重生精華：鎖定選定的那條，把其他所有條全部重新隨機。
+
+      ・混沌精華：消耗所有剩餘潛力，觸發一次混沌轉化。'
+    ex: 類型錯了用毀滅、數值不夠用流動、想多一條用成長
+  essence_cost:
+    g: 道具與強化
+    k: 精華的花費
+    math: 流動 2 潛力／2.5萬　成長 3／3.5萬　毀滅 4／4.5萬　重生 5／5.5萬　混沌 全部剩餘／10萬
+    p: 每次重鑄要付「潛力點 + 金幣」，兩者都依精華種類而不同。表上的潛力是最低值，平均再多 0.5 點。混沌不看種類，固定燒光剩下的潛力、收 10 萬金。
+    ex: 流動最便宜（2 點）＝最適合反覆微調；重生最貴（5 點）但一次動很多條
+renderer_quote: 掉落時最多隨機生成 3 條下列副屬性，數值於標示範圍內隨機。改造請至主城找 神器師 Artificer（帶精華＋裝備）：每條需 4~5 潛力值＋100,000 金幣，道具潛力值約
+  17~20（各別實例、非固定）。精華作用：流動＝重骰數值、毀滅＝重骰類型、成長＝新增一條、重生＝鎖定一條重骰其餘、混沌＝全洗。
+weapon_type_en_map:
+  斧: Axe
+  書: Book
+  弓: Bow
+  匕首: Dagger
+  加特林機槍: Gatling Gun
+  拳刃: Katar
+  發射器: Launcher
+  釘錘: Mace
+  手槍: Pistol
+  步槍: Rifle
+  鐮刀: Scythe
+  霰彈槍: Shotgun
+  長槍: Spear
+  劍: Sword
+  雙刃: Twinblade
+  法杖: Wand
+  樂器: Instrument
+  盾牌: Shield
+  魔導書: Grimoire
+discrepancies:
+- 'weapon-count mismatch: mech note says 匕首 近戰=18, item data has 17'
+- 'weapon-count mismatch: mech note says 匕首 遠程=10, item data has 11'
+unverified:
+  note: Everything below is inferred, not stated on the page.
+  armor_slot_english_names:
+    頭飾: Headgear (inferred; page gives only the zh name)
+    臉部: Face (inferred)
+    輔助: Utility / Back (inferred; the changelog says the site renamed 背部 -> 輔助 to match the game)
+    胸甲: Chestplate (inferred)
+    腿部裝備: Leggings (inferred)
+    鞋子: Shoes (inferred)
+    飾品: Accessory (inferred)
+    盾牌: Shield (VERIFIED - WEAPON_EN maps Shield -> 盾牌)
+    魔導書: Grimoire (VERIFIED - WEAPON_EN maps Grimoire -> 魔導書)
+  pool_english_names: 近戰=Melee and 遠程=Ranged appear verbatim in the monster-card UI (「遠程 Ranged」/「近戰 Melee」).
+    魔法=Magic is inferred, but every weapon's equip `r` tag (Melee/Ranged/Magic) matches its `pool` 1:1
+    across all 184 pooled weapons, so the correspondence is effectively confirmed.
+  roll_algorithm: The page says lines 2..n each come from a randomly chosen group, uniformly within the
+    group, and that a group can be picked twice when the line count exceeds the group count. It does NOT
+    state how groups are chosen (with/without replacement, weighting).
+  artifact_pool_binding: SV_DB.subpools has a 神器 pool but no artifact item carries a `pool` field, so
+    'all artifacts use the 神器 pool' is inferred from the mech prose only.
+  poolless_items: 23 equip rows (the 暮 'Dusk' set and the 翼耳 'Wing Ears' family) have a slot but no `pool`
+    field. Whether they genuinely cannot roll substats, or the field is simply missing from the dataset,
+    is not stated.

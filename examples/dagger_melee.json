@@ -1,0 +1,11 @@
+{
+  "item_name": "Abyss Shard",
+  "kind": "equipment",
+  "equipment_type": "Dagger",
+  "refine": 5,
+  "substats": [
+    {"stat": "Agi",  "value": 3,  "max": 3},
+    {"stat": "Crit", "value": 10, "max": 10},
+    {"stat": "Range","value": 1,  "max": 1}
+  ]
+}

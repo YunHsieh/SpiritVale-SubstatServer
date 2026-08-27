@@ -1,0 +1,484 @@
+# ---------------------------------------------------------------------------
+# SpiritVale 職業 × 詞條 權重表
+# ---------------------------------------------------------------------------
+# weight 0.0 ~ 2.0，reference = 1.0（= 這個職業的核心詞條）
+#   >= 1.3  神詞條，滿值直接三星
+#   ~ 1.0   核心
+#   ~ 0.5   有用但不決定性
+#   0.0     對這職業完全沒用（滿值也不給星）
+#
+# 解析順序： shared  ->  inherits 鏈  ->  該職業自己的 weights
+#
+# ⚠️ 這份是「可調的啟發式預設值」，不是官方數據。
+#    改完存檔，呼叫 POST /admin/reload-weights 或重啟即可生效。
+# ---------------------------------------------------------------------------
+version: 1
+
+# 表裡沒列到的詞條，一律用這個權重（避免未知詞條直接歸零）
+default_weight: 0.25
+
+# 算 class_fit（整件對職業的適配度）時，一條詞條的「滿分」權重
+reference_weight: 1.5
+
+# 算「單條詞條星級」時的滿分權重。比 reference 低一點，
+# 因為權重 1.2 的詞條滾滿了本來就該給三星，不必逼到 1.5。
+star_reference_weight: 1.2
+
+# 適配度達到這個比例就視為「這職業的裝」，整件星級不再被適配度扣分。
+# class_fit 低於此值時，整件分數會按比例縮水（跨職業裝不給星）。
+fit_target: 0.60
+
+base_classes:
+  - Warrior
+  - Knight
+  - Scout
+  - Mage
+  - Acolyte
+  - Rogue
+  - Summoner
+  - Weaver
+
+# 二轉 -> 一轉
+advanced_classes:
+  Berserker: Warrior
+  Paladin: Knight
+  Gunslinger: Scout
+  Wizard: Mage
+  Priest: Acolyte
+  Shinobi: Rogue
+  Necromancer: Summoner
+
+# 所有職業共用的底線權重
+shared:
+  # 攻擊% / 魔法攻擊% 是每個武器池 group 1 的成員（組內各 50%），
+  # 也就是最常出現的詞條之一。5% 乘在 500 攻擊上是 +25，
+  # 遠勝「攻擊 +3~5」的平砍 —— 權重必須高於同名的平砍詞條。
+  atk_mult: 0.50
+  matk_mult: 0.50
+  hp_mult: 0.70
+  mp_mult: 0.35
+  hp: 0.60
+  mp: 0.30
+  def: 0.50
+  mdef: 0.40
+  all_stats: 1.20
+  all_resist: 0.60
+  block: 0.30
+  flee: 0.35
+  hit: 0.35
+  total_hit: 0.35
+  perfect_dodge: 0.30
+  move_spd: 0.40
+  weight_limit: 0.15
+  hp_regen: 0.25
+  mp_regen: 0.25
+  # 吸血／吸魔／生命虹吸只有「普通攻擊與近戰／遠程攻擊型技能」會觸發，
+  # 法術傷害一律不吃（遊戲明文）。所以純法系職業這幾條要壓到 0，
+  # 近戰職業則因為 生命虹吸 = 值 × (等級 + 體力) ÷ 50 而相當可觀。
+  health_on_hit: 0.30
+  leech: 0.60
+  siphon_hp: 0.50
+  siphon_mp: 0.25
+  healing_received: 0.30
+  damage_from_magic: 0.40
+  reflect_damage: 0.20
+  mp_cost: 0.40
+  buff_duration: 0.30
+  crit: 0.30
+  crit_damage: 0.30
+  total_crit_rate: 0.30
+  # 雙重攻擊率% = 雙重攻擊屬性值 —— 直接的第二次命中機率，沒有遞減
+  double_attack: 0.60
+  atk_spd: 0.40
+  cast_spd: 0.20
+  range: 0.20
+  immune_to_knockback: 0.35
+  skill_charges: 0.50
+  str: 0.10
+  agi: 0.20
+  vit: 0.40
+  int: 0.10
+  dex: 0.20
+  luk: 0.20
+
+classes:
+  # ---------------- 物理近戰 ----------------
+  Warrior:
+    role: melee-dps
+    weights:
+      leech: 1.10
+      health_on_hit: 1.00
+      double_attack: 1.20
+      atk_mult: 1.70
+      matk_mult: 0.00
+      hp_mult: 0.90
+      str: 1.50
+      atk: 1.40
+      vit: 1.00
+      agi: 0.70
+      dex: 0.50
+      luk: 0.40
+      int: 0.00
+      matk: 0.00
+      damage_magic: 0.00
+      cast_spd: 0.00
+      healing: 0.00
+      damage_melee: 1.20
+      damage_ranged: 0.10
+      def_pierce: 1.00
+      atk_spd: 1.00
+      hit: 0.60
+      hp: 1.00
+      def: 0.90
+      crit: 0.60
+      crit_damage: 0.60
+
+  Berserker:
+    inherits: Warrior
+    role: melee-dps
+    weights:
+      leech: 1.30
+      health_on_hit: 1.10
+      double_attack: 1.30
+      atk_mult: 1.80
+      hp_mult: 1.00
+      str: 1.60
+      atk: 1.50
+      damage_melee: 1.40
+      atk_spd: 1.20
+      crit: 0.90
+      crit_damage: 1.00
+      siphon_hp: 1.00
+      hp: 1.10
+      vit: 0.80
+      def: 0.60
+      def_pierce: 1.20
+
+  Knight:
+    role: tank
+    weights:
+      leech: 0.90
+      health_on_hit: 1.35
+      siphon_hp: 0.90
+      atk_mult: 1.10
+      matk_mult: 0.10
+      hp_mult: 1.60
+      mp_mult: 0.30
+      vit: 1.50
+      def: 1.40
+      mdef: 1.20
+      hp: 1.40
+      block: 1.30
+      all_resist: 1.00
+      damage_from_magic: 1.00
+      reflect_damage: 0.90
+      healing_received: 0.80
+      immune_to_knockback: 0.80
+      str: 1.00
+      atk: 0.90
+      agi: 0.50
+      int: 0.20
+      matk: 0.10
+      damage_melee: 0.80
+      crit: 0.30
+
+  Paladin:
+    inherits: Knight
+    role: tank-support
+    weights:
+      leech: 0.90
+      health_on_hit: 1.35
+      hp_mult: 1.60
+      matk_mult: 0.55
+      mp_mult: 0.60
+      block: 1.40
+      mdef: 1.30
+      hp: 1.40
+      holy_damage: 1.20
+      undead_damage: 1.00
+      healing: 0.90
+      healing_received: 1.00
+      int: 0.60
+      matk: 0.50
+      mp: 0.60
+      all_resist: 1.20
+
+  # ---------------- 物理遠程 ----------------
+  Scout:
+    role: ranged-dps
+    weights:
+      leech: 1.00
+      health_on_hit: 0.80
+      atk_mult: 1.70
+      matk_mult: 0.00
+      hp_mult: 0.70
+      dex: 1.50
+      agi: 1.30
+      atk: 1.30
+      damage_ranged: 1.40
+      damage_melee: 0.20
+      range: 0.90
+      hit: 1.00
+      total_hit: 1.00
+      flee: 1.00
+      crit: 0.90
+      crit_damage: 0.90
+      total_crit_rate: 0.90
+      double_attack: 1.00
+      atk_spd: 1.10
+      luk: 0.70
+      str: 0.50
+      int: 0.10
+      matk: 0.00
+      cast_spd: 0.00
+
+  Gunslinger:
+    inherits: Scout
+    role: ranged-dps
+    weights:
+      leech: 1.10
+      health_on_hit: 0.80
+      atk_mult: 1.80
+      hp_mult: 0.65
+      dex: 1.60
+      damage_ranged: 1.50
+      crit: 1.10
+      crit_damage: 1.20
+      total_crit_rate: 1.20
+      chain: 1.00
+      skill_chains: 1.00
+      atk_spd: 1.20
+      range: 1.00
+      luk: 0.90
+      agi: 1.00
+
+  # ---------------- 法系 ----------------
+  Mage:
+    role: magic-dps
+    weights:
+      siphon_hp: 0.00
+      siphon_mp: 0.00
+      leech: 0.00
+      health_on_hit: 0.00
+      atk_mult: 0.00
+      matk_mult: 1.70
+      mp_mult: 1.10
+      hp_mult: 0.55
+      int: 1.60
+      matk: 1.50
+      damage_magic: 1.40
+      cast_spd: 1.30
+      mp: 1.10
+      mp_regen: 0.90
+      mp_cost: 1.00
+      skill_splash: 0.90
+      splash: 0.90
+      dex: 0.70
+      vit: 0.50
+      agi: 0.30
+      str: 0.00
+      atk: 0.00
+      damage_melee: 0.00
+      damage_ranged: 0.00
+      double_attack: 0.00
+      crit: 0.10
+      atk_spd: 0.10
+
+  Wizard:
+    inherits: Mage
+    role: magic-dps
+    weights:
+      siphon_hp: 0.00
+      siphon_mp: 0.00
+      leech: 0.00
+      health_on_hit: 0.00
+      matk_mult: 1.80
+      mp_mult: 1.20
+      int: 1.70
+      matk: 1.60
+      damage_magic: 1.50
+      cast_spd: 1.40
+      mp: 1.20
+      skill_splash: 1.10
+      splash: 1.10
+      fire_damage: 1.00
+      water_damage: 1.00
+      wind_damage: 1.00
+      earth_damage: 1.00
+      shadow_damage: 1.00
+      holy_damage: 0.80
+
+  Acolyte:
+    role: healer
+    weights:
+      double_attack: 0.20
+      siphon_hp: 0.10
+      siphon_mp: 0.10
+      leech: 0.10
+      health_on_hit: 0.15
+      atk_mult: 0.10
+      matk_mult: 1.20
+      mp_mult: 1.10
+      hp_mult: 1.00
+      int: 1.30
+      healing: 1.50
+      matk: 1.00
+      mdef: 1.20
+      mp: 1.10
+      mp_regen: 1.00
+      mp_cost: 1.00
+      cast_spd: 1.10
+      vit: 1.00
+      hp: 1.00
+      healing_received: 0.70
+      buff_duration: 0.90
+      holy_damage: 0.80
+      undead_damage: 0.80
+      dex: 0.60
+      str: 0.20
+      atk: 0.10
+      crit: 0.05
+
+  Priest:
+    inherits: Acolyte
+    role: healer
+    weights:
+      siphon_hp: 0.10
+      siphon_mp: 0.10
+      leech: 0.10
+      health_on_hit: 0.15
+      matk_mult: 1.30
+      mp_mult: 1.20
+      hp_mult: 1.00
+      healing: 1.70
+      int: 1.40
+      buff_duration: 1.30
+      holy_damage: 1.10
+      undead_damage: 1.10
+      mdef: 1.30
+      mp: 1.20
+      cast_spd: 1.20
+      all_resist: 1.00
+
+  # ---------------- 敏捷 / 暴擊 ----------------
+  Rogue:
+    role: crit-dps
+    weights:
+      leech: 1.20
+      health_on_hit: 0.85
+      atk_mult: 1.70
+      matk_mult: 0.00
+      hp_mult: 0.70
+      agi: 1.50
+      luk: 1.20
+      crit: 1.40
+      crit_damage: 1.40
+      total_crit_rate: 1.40
+      atk: 1.20
+      atk_spd: 1.30
+      flee: 1.20
+      perfect_dodge: 1.00
+      double_attack: 1.10
+      damage_melee: 1.10
+      def_pierce: 1.10
+      dex: 1.00
+      str: 0.90
+      hp: 0.70
+      int: 0.00
+      matk: 0.00
+      cast_spd: 0.00
+
+  Shinobi:
+    inherits: Rogue
+    role: crit-dps
+    weights:
+      leech: 1.30
+      health_on_hit: 0.85
+      atk_mult: 1.80
+      hp_mult: 0.70
+      agi: 1.60
+      crit: 1.50
+      crit_damage: 1.50
+      total_crit_rate: 1.50
+      atk_spd: 1.40
+      flee: 1.30
+      perfect_dodge: 1.20
+      move_spd: 0.90
+      shadow_damage: 1.10
+      chain: 1.00
+      skill_chains: 1.00
+
+  # ---------------- 召喚 / 輔助 ----------------
+  Summoner:
+    role: pet-magic
+    weights:
+      double_attack: 0.00
+      crit: 0.10
+      siphon_hp: 0.00
+      siphon_mp: 0.00
+      leech: 0.00
+      health_on_hit: 0.00
+      atk_mult: 0.00
+      matk_mult: 1.55
+      mp_mult: 1.10
+      hp_mult: 0.85
+      int: 1.40
+      matk: 1.30
+      mp: 1.10
+      mp_regen: 1.00
+      mp_cost: 1.00
+      cast_spd: 1.00
+      buff_duration: 1.10
+      status_damage: 1.00
+      damage_magic: 1.10
+      vit: 0.80
+      hp: 0.90
+      healing: 0.60
+      dex: 0.60
+      str: 0.00
+      atk: 0.00
+
+  Necromancer:
+    inherits: Summoner
+    role: pet-magic
+    weights:
+      siphon_hp: 0.00
+      siphon_mp: 0.00
+      leech: 0.00
+      health_on_hit: 0.00
+      matk_mult: 1.65
+      mp_mult: 1.20
+      int: 1.50
+      matk: 1.40
+      damage_magic: 1.30
+      shadow_damage: 1.30
+      undead_damage: 1.20
+      status_damage: 1.20
+      mp: 1.20
+
+  Weaver:
+    role: support-debuff
+    weights:
+      double_attack: 0.15
+      siphon_hp: 0.10
+      siphon_mp: 0.10
+      leech: 0.10
+      health_on_hit: 0.15
+      atk_mult: 0.15
+      matk_mult: 1.40
+      mp_mult: 1.00
+      hp_mult: 0.80
+      int: 1.30
+      matk: 1.20
+      buff_duration: 1.40
+      status_damage: 1.30
+      all_stats: 1.30
+      cast_spd: 1.10
+      mp: 1.00
+      mp_cost: 1.00
+      dex: 1.00
+      healing: 0.80
+      agi: 0.70
+      damage_magic: 1.00
+      str: 0.10
+      atk: 0.10
